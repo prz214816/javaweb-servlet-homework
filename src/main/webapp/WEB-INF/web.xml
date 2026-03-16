@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         version="4.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+
+    <!-- 配置你的 Servlet -->
+    <servlet>
+        <servlet-name>MyInfoServlet</servlet-name>
+        <servlet-class>com.taosheng.week2.homework.MyInfoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MyInfoServlet</servlet-name>
+        <url-pattern>/info</url-pattern>
+    </servlet-mapping>
+</web-app>
