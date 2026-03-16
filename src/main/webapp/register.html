@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>New User Registration!</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .container {width: 400px; margin: 50px auto;}
+        .item {margin: 10px 0;}
+        .error {color: red; font-size: 12px;}
+        input {width: 300px; height: 30px;}
+        button {width: 120px; height: 35px; margin-top: 10px;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>New User Registration!</h2>
+    <form id="registerForm" method="post" action="">
+        <div class="item">
+            用户名：<input type="text" name="username" id="username"><br>
+            <span class="error" id="userError"></span>
+        </div>
+        <div class="item">
+            密码：<input type="password" name="password" id="password"><br>
+            <span class="error" id="pwdError"></span>
+        </div>
+        <div class="item">
+            邮箱：<input type="text" name="email" id="email"><br>
+            <span class="error" id="emailError"></span>
+        </div>
+        <div class="item">
+            性别：
+            <input type="radio" name="gender" value="male" checked> 男
+            <input type="radio" name="gender" value="female"> 女
+        </div>
+        <div class="item">
+            出生日期：<input type="text" name="birthdate" id="birthdate" placeholder="yyyy-mm-dd"><br>
+            <span class="error" id="birthError"></span>
+        </div>
+        <div class="item">
+            <button type="submit" id="submitBtn">Register</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    $(function() {
+        $("#registerForm").on("submit", function(e) {
+            let isValidatePass = true;
+
+            // 用户名校验
+            const username = $("#username").val().trim();
+            if (username === "") {
+                $("#userError").text("用户名不能为空！");
+                isValidatePass = false;
+            } else {
+                $("#userError").text("");
+            }
+
+            // 密码校验
+            const password = $("#password").val().trim();
+            if (password === "") {
+                $("#pwdError").text("密码不能为空！");
+                isValidatePass = false;
+            } else if (password.length < 8) {
+                $("#pwdError").text("密码长度不能少于8位！");
+                isValidatePass = false;
+            } else {
+                $("#pwdError").text("");
+            }
+
+            // 邮箱校验
+            const email = $("#email").val().trim();
+            const emailRegex = /^[a-zA-Z0-9_-]+@[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+)+$/;
+            if (email === "") {
+                $("#emailError").text("邮箱不能为空！");
+                isValidatePass = false;
+            } else if (!emailRegex.test(email)) {
+                $("#emailError").text("邮箱格式不正确！");
+                isValidatePass = false;
+            } else {
+                $("#emailError").text("");
+            }
+
+            // 出生日期校验
+            const birthdate = $("#birthdate").val().trim();
+            const birthRegex = /^\d{4}-\d{2}-\d{2}$/;
+            if (birthdate === "") {
+                $("#birthError").text("出生日期不能为空！");
+                isValidatePass = false;
+            } else if (!birthRegex.test(birthdate)) {
+                $("#birthError").text("格式应为yyyy-mm-dd！");
+                isValidatePass = false;
+            } else {
+                $("#birthError").text("");
+            }
+
+            if (!isValidatePass) {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+</body>
+</html>
